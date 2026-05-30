@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dosimétrika — Wireframe</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #13001F;
+    --bg2: #1a0030;
+    --primary: #440955;
+    --cyan: #00ADEF;
+    --blue: #0F0E80;
+    --text: #f0eaf5;
+    --muted: #9b8aaa;
+    --card: rgba(68,9,85,0.18);
+    --border: rgba(0,173,239,0.15);
+  }
+  [data-theme="light"] {
+    --bg: #f4f0f8;
+    --bg2: #e8e0f0;
+    --primary: #440955;
+    --cyan: #008bbf;
+    --blue: #0F0E80;
+    --text: #13001F;
+    --muted: #5a4a6a;
+    --card: rgba(68,9,85,0.07);
+    --border: rgba(15,14,128,0.2);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); transition: background .3s, color .3s; overflow-x: hidden; }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: transparent;
+    transition: background .3s, backdrop-filter .3s;
+  }
+  nav.scrolled {
+    background: rgba(19,0,31,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  [data-theme="light"] nav.scrolled { background: rgba(244,240,248,0.88); }
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.4rem;
+    display: flex; align-items: center; gap: .5rem;
+    text-decoration: none; color: var(--text);
+  }
+  .logo-wave { font-size: 1.6rem; background: linear-gradient(135deg, #440955, #00ADEF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .logo span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: .9rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-actions { display: flex; align-items: center; gap: .75rem; }
+  .lang-btn, .theme-btn {
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--muted); padding: .35rem .75rem; border-radius: 6px;
+    cursor: pointer; font-size: .8rem; font-family: 'Inter', sans-serif;
+    transition: all .2s;
+  }
+  .lang-btn:hover, .theme-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* HERO */
+  #home {
+    min-height: 100vh; display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 70% 50%, #2d0045 0%, #13001F 60%);
+  }
+  .particles {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+  .particle {
+    position: absolute; border-radius: 50%;
+    background: var(--cyan); opacity: .12;
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: .12; }
+    90% { opacity: .08; }
+    100% { transform: translateY(-20px) scale(1); opacity: 0; }
+  }
+  .wave-bg {
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600'%3E%3Cpath d='M0,300 C360,100 720,500 1080,200 C1260,50 1350,350 1440,300 L1440,600 L0,600Z' fill='%23440955' opacity='.12'/%3E%3Cpath d='M0,400 C400,200 800,600 1200,300 C1350,200 1400,450 1440,400 L1440,600 L0,600Z' fill='%2300ADEF' opacity='.06'/%3E%3C/svg%3E") no-repeat bottom / cover;
+  }
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 750px; padding: 0 2.5rem; margin-left: 8%;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(0,173,239,0.12);
+    border: 1px solid rgba(0,173,239,0.3); color: var(--cyan);
+    padding: .35rem 1rem; border-radius: 20px; font-size: .8rem;
+    font-weight: 600; letter-spacing: .05em; margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700; line-height: 1.15;
+    margin-bottom: 1.25rem;
+  }
+  h1 em { font-style: normal; color: var(--cyan); }
+  .hero-sub {
+    font-size: 1.15rem; color: var(--muted);
+    max-width: 560px; line-height: 1.7; margin-bottom: 1rem;
+  }
+  .tagline {
+    font-size: .85rem; color: var(--primary);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 2.5rem; font-weight: 600;
+  }
+  [data-theme="light"] .tagline { color: var(--blue); }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--cyan); color: #fff; padding: .85rem 2rem;
+    border-radius: 8px; text-decoration: none; font-weight: 600;
+    font-size: .95rem; transition: all .25s; box-shadow: 0 0 0 0 rgba(0,173,239,.4);
+    border: none; cursor: pointer; font-family: 'Inter', sans-serif;
+  }
+  .btn-primary:hover { box-shadow: 0 0 24px rgba(0,173,239,.5); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border); padding: .85rem 2rem;
+    border-radius: 8px; text-decoration: none; font-weight: 500;
+    font-size: .95rem; transition: all .25s; cursor: pointer;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* METRICS */
+  .metrics-bar {
+    background: var(--bg2); border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2.5rem 2rem;
+  }
+  .metrics-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+    text-align: center; margin-bottom: 2rem;
+  }
+  .metric-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2.8rem; font-weight: 700; color: var(--cyan);
+    line-height: 1;
+  }
+  .metric-label { font-size: .85rem; color: var(--muted); margin-top: .4rem; text-transform: uppercase; letter-spacing: .06em; }
+  .badges {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap;
+  }
+  .badge {
+    background: var(--card); border: 1px solid var(--border);
+    padding: .5rem 1.25rem; border-radius: 6px;
+    font-size: .8rem; font-weight: 600; color: var(--muted);
+    letter-spacing: .05em;
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 2.5rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-size: .75rem; color: var(--cyan); text-transform: uppercase;
+    letter-spacing: .12em; font-weight: 700; margin-bottom: .75rem;
+  }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700;
+    margin-bottom: .75rem; line-height: 1.2;
+  }
+  .section-sub { color: var(--muted); font-size: 1rem; max-width: 600px; line-height: 1.7; margin-bottom: 3rem; }
+
+  /* SERVICES */
+  #servicos { background: var(--bg2); }
+  .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .service-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2.5rem;
+    transition: all .3s; cursor: pointer;
+  }
+  .service-card:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 32px rgba(0,173,239,.12);
+    transform: translateY(-4px);
+  }
+  .service-icon { font-size: 2.5rem; margin-bottom: 1.25rem; }
+  .service-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; color: var(--text);
+  }
+  .service-card ul { list-style: none; margin-bottom: 1.5rem; }
+  .service-card ul li {
+    padding: .4rem 0; color: var(--muted); font-size: .9rem;
+    border-bottom: 1px solid var(--border); display: flex; gap: .5rem;
+  }
+  .service-card ul li::before { content: "→"; color: var(--cyan); flex-shrink: 0; }
+  .service-link { color: var(--cyan); font-weight: 600; font-size: .9rem; text-decoration: none; }
+  .service-link:hover { text-decoration: underline; }
+
+  /* WHY */
+  #sobre { background: var(--bg); }
+  .why-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }
+  .why-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem 1.25rem; text-align: center;
+    transition: all .3s;
+  }
+  .why-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+  .why-icon { font-size: 2rem; margin-bottom: .75rem; }
+  .why-card h4 { font-family: 'Space Grotesk', sans-serif; font-size: .95rem; font-weight: 700; margin-bottom: .5rem; }
+  .why-card p { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+
+  /* PRESENCE */
+  .presence-section { background: var(--bg2); }
+  .countries-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .country-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+    transition: border-color .2s;
+  }
+  .country-card:hover { border-color: var(--cyan); }
+  .country-flag { font-size: 2rem; }
+  .country-card h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: .25rem; }
+  .country-card p { font-size: .82rem; color: var(--muted); line-height: 1.5; }
+
+  /* CASES */
+  #cases { background: var(--bg); }
+  .filter-bar { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .filter-btn {
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--muted); padding: .45rem 1.1rem; border-radius: 20px;
+    cursor: pointer; font-size: .82rem; font-weight: 500;
+    transition: all .2s; font-family: 'Inter', sans-serif;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--cyan); border-color: var(--cyan); color: #fff; }
+  .cases-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .case-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem; cursor: pointer;
+    transition: all .3s; position: relative; overflow: hidden;
+  }
+  .case-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(68,9,85,.5), rgba(0,173,239,.1));
+    opacity: 0; transition: opacity .3s;
+  }
+  .case-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+  .case-card:hover::after { opacity: 1; }
+  .case-country { font-size: .72rem; color: var(--cyan); text-transform: uppercase; letter-spacing: .1em; font-weight: 700; margin-bottom: .5rem; }
+  .case-card h4 { font-family: 'Space Grotesk', sans-serif; font-size: .95rem; font-weight: 700; margin-bottom: .35rem; }
+  .case-equip { font-size: .8rem; color: var(--muted); }
+  .case-tag {
+    display: inline-block; margin-top: .75rem;
+    background: rgba(68,9,85,.4); border: 1px solid var(--primary);
+    padding: .2rem .7rem; border-radius: 12px; font-size: .72rem; color: var(--muted);
+  }
+
+  /* TIMELINE */
+  .timeline { display: flex; gap: 0; margin: 3rem 0; position: relative; }
+  .timeline::before { content: ''; position: absolute; top: 24px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--primary), var(--cyan)); }
+  .timeline-item { flex: 1; text-align: center; position: relative; padding-top: 3rem; }
+  .timeline-dot {
+    position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--cyan); border: 3px solid var(--bg);
+    box-shadow: 0 0 12px rgba(0,173,239,.5);
+  }
+  .timeline-year { font-family: 'Space Mono', monospace; font-size: .9rem; color: var(--cyan); font-weight: 700; margin-bottom: .35rem; }
+  .timeline-text { font-size: .78rem; color: var(--muted); line-height: 1.5; padding: 0 .5rem; }
+
+  /* CONTACT */
+  #contato { background: var(--bg2); }
+  .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: start; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: .4rem; }
+  label { font-size: .82rem; color: var(--muted); font-weight: 500; }
+  input, select, textarea {
+    background: rgba(255,255,255,.05); border: 1px solid var(--border);
+    color: var(--text); padding: .75rem 1rem; border-radius: 8px;
+    font-family: 'Inter', sans-serif; font-size: .9rem;
+    transition: border-color .2s; outline: none;
+    width: 100%;
+  }
+  [data-theme="light"] input, [data-theme="light"] select, [data-theme="light"] textarea {
+    background: rgba(0,0,0,.04);
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+  textarea { resize: vertical; min-height: 120px; }
+  select option { background: #13001F; color: #fff; }
+  .contact-info { padding-top: .5rem; }
+  .contact-info h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; margin-bottom: 1.5rem; }
+  .info-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+  .info-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .info-item h4 { font-size: .85rem; font-weight: 700; margin-bottom: .2rem; }
+  .info-item p { font-size: .85rem; color: var(--muted); }
+  .contact-cta {
+    margin-top: 2rem; background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+    border-left: 3px solid var(--cyan);
+  }
+  .contact-cta p { font-size: .88rem; color: var(--muted); line-height: 1.7; font-style: italic; }
+
+  /* FOOTER */
+  footer {
+    background: #0a0015; border-top: 1px solid var(--border);
+    padding: 3rem 2.5rem 2rem;
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem; }
+  .footer-logo span { color: var(--cyan); }
+  .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+  .footer-links a { text-decoration: none; color: var(--muted); font-size: .85rem; transition: color .2s; }
+  .footer-links a:hover { color: var(--cyan); }
+  .footer-copy { color: var(--muted); font-size: .8rem; width: 100%; text-align: center; padding-top: 2rem; border-top: 1px solid var(--border); margin-top: 1rem; }
+
+  /* FADE IN */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .services-grid, .why-grid, .cases-grid, .contact-grid { grid-template-columns: 1fr 1fr; }
+    .countries-grid { grid-template-columns: 1fr 1fr; }
+    .metrics-grid { grid-template-columns: 2fr 2fr; }
+    .nav-links { display: none; }
+    .timeline { flex-direction: column; }
+    .timeline::before { display: none; }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .services-grid, .cases-grid, .contact-grid, .countries-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-content { margin-left: 0; }
+    .why-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="logo">
+    <span class="logo-wave">〜</span>
+    DOSIM<span>É</span>TRIKA
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="lang-btn" onclick="cycleLang(this)">PT</button>
+    <button class="theme-btn" onclick="toggleTheme()">☀️ Light</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="particles" id="particles"></div>
+  <div class="wave-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Física Médica · América Latina · Desde 1995</div>
+    <h1>Excelência Técnica em <em>Radioterapia</em> desde 1995</h1>
+    <p class="hero-sub">Mais de 300 comissionamentos realizados em toda a América Latina. Seu parceiro estratégico em física médica.</p>
+    <p class="tagline">Técnica · Responsabilidade · Parceria · Seu Objetivo</p>
+    <div class="hero-ctas">
+      <a href="#contato" class="btn-primary">→ Solicite um Diagnóstico Técnico</a>
+      <a href="#contato" class="btn-outline">Baixe nosso E-book Gratuito</a>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS BAR -->
+<div class="metrics-bar">
+  <div class="metrics-grid">
+    <div class="fade-in">
+      <div class="metric-num" data-target="30">0</div>
+      <div class="metric-label">Anos de Experiência</div>
+    </div>
+    <div class="fade-in">
+      <div class="metric-num" data-target="300">0</div>
+      <div class="metric-label">Comissionamentos</div>
+    </div>
+    <div class="fade-in">
+      <div class="metric-num" data-target="200">0</div>
+      <div class="metric-label">Projetos Aprovados</div>
+    </div>
+    <div class="fade-in">
+      <div class="metric-num" data-target="6">0</div>
+      <div class="metric-label">Países Atendidos</div>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge">✓ VARIAN BRASIL</span>
+    <span class="badge">✓ AAPM</span>
+    <span class="badge">✓ IAEA</span>
+    <span class="badge">✓ CNEN 6.10</span>
+    <span class="badge">✓ NCRP 151</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="servicos">
+  <div class="section-inner">
+    <div class="section-tag">Nossos Serviços</div>
+    <h2>Soluções Técnicas Completas</h2>
+    <p class="section-sub">Cobertura total do ciclo de implementação de serviços de radioterapia, do projeto estrutural ao equipamento em operação.</p>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-icon">🏗️</div>
+        <h3>Projetos de Blindagem</h3>
+        <ul>
+          <li>Cálculo de blindagem para bunkers e labirintos</li>
+          <li>Relatório RPAS e licenciamento CNEN</li>
+          <li>Plantas de proteção radiológica (AutoCAD)</li>
+          <li>Assessoria SLI para importação de aceleradores</li>
+          <li>200+ projetos elaborados e aprovados</li>
+        </ul>
+        <a href="#contato" class="service-link">Solicite uma Análise →</a>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">⚙️</div>
+        <h3>Comissionamento e Auditoria</h3>
+        <ul>
+          <li>Comissionamento completo de aceleradores lineares</li>
+          <li>Auditoria técnica e verificação de conformidade</li>
+          <li>2 sistemas de dosimetria automática</li>
+          <li>Modelagem presencial e remota</li>
+          <li>Suporte no primeiro dia de tratamento</li>
+        </ul>
+        <a href="#contato" class="service-link">Solicite um Orçamento →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="sobre">
+  <div class="section-inner">
+    <div class="section-tag">Por Que a Dosimétrika</div>
+    <h2>Diferenciais que nos tornam únicos</h2>
+    <p class="section-sub">Três décadas construindo a referência em física médica na América Latina.</p>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-icon">🏆</div>
+        <h4>Experiência Incomparável</h4>
+        <p>30+ anos, 300+ equipamentos, 200+ projetos em 6 países</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">🎖️</div>
+        <h4>Qualidade Certificada</h4>
+        <p>Fornecedor oficial Varian Brasil há +15 anos. Normas AAPM, IAEA e CNEN</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">🔬</div>
+        <h4>Tecnologia de Ponta</h4>
+        <p>Dosimetria automática. Compatível com ECLIPSE, MONACO, RaySearch e todos os sistemas</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">🌐</div>
+        <h4>Flexibilidade Total</h4>
+        <p>Presencial ou remoto. Adaptação a qualquer cronograma e fuso horário</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">✅</div>
+        <h4>Resultados Garantidos</h4>
+        <p>Comissionamentos em até 1 semana. Treinamento incluído. Suporte D+1</p>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="section-tag" style="margin-top:4rem">Nossa Trajetória</div>
+    <h2>30 anos de história</h2>
+    <div class="timeline fade-in">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1995</div>
+        <div class="timeline-text">Fundação da Dosimétrika. Início das operações no Brasil</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2000s</div>
+        <div class="timeline-text">Expansão internacional para toda a América Latina</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2009</div>
+        <div class="timeline-text">Certificação como fornecedor oficial Varian Brasil</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2020-21</div>
+        <div class="timeline-text">Comissionamentos remotos durante a pandemia — 0 interrupções</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">Hoje</div>
+        <div class="timeline-text">+300 comissionamentos · +200 projetos · 6 países</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENCE -->
+<section class="presence-section">
+  <div class="section-inner">
+    <div class="section-tag">Presença Internacional</div>
+    <h2>Atuação em toda a América Latina</h2>
+    <p class="section-sub">Projetos realizados em centros de radioterapia de referência em 6 países.</p>
+    <div class="countries-grid">
+      <div class="country-card fade-in">
+        <div class="country-flag">🇧🇷</div>
+        <div><h4>Brasil</h4><p>Base principal de operações. Certificação CNEN. 100+ projetos de blindagem aprovados.</p></div>
+      </div>
+      <div class="country-card fade-in">
+        <div class="country-flag">🇨🇱</div>
+        <div><h4>Chile</h4><p>IRAM Clinic, Santiago — Oncor, Trilogy, Two Unique, CL600CD</p></div>
+      </div>
+      <div class="country-card fade-in">
+        <div class="country-flag">🇵🇾</div>
+        <div><h4>Paraguai</h4><p>INCAN Asunción — Clinac iX, Vital Beam. Codas Thompson Institute. Ciudad del Este.</p></div>
+      </div>
+      <div class="country-card fade-in">
+        <div class="country-flag">🇲🇽</div>
+        <div><h4>México</h4><p>EYMSA/IMSS 2018 — Três Vital Beam. Projeto de alta complexidade.</p></div>
+      </div>
+      <div class="country-card fade-in">
+        <div class="country-flag">🇧🇴</div>
+        <div><h4>Bolívia</h4><p>El Alto Sur Hospital — Clinac iX em altitude extrema. Desafio técnico único.</p></div>
+      </div>
+      <div class="country-card fade-in">
+        <div class="country-flag">🇪🇨</div>
+        <div><h4>Equador</h4><p>Hospital Metropolitano, Quito — TrueBeam. Referência oncológica nacional.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="cases">
+  <div class="section-inner">
+    <div class="section-tag">Cases</div>
+    <h2>Casos de Sucesso Internacionais</h2>
+    <p class="section-sub">Projetos reais com desafios reais — resolvidos com precisão técnica e parceria.</p>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterCases('todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filterCases('comissionamento', this)">Comissionamento</button>
+      <button class="filter-btn" onclick="filterCases('blindagem', this)">Blindagem</button>
+      <button class="filter-btn" onclick="filterCases('chile', this)">Chile</button>
+      <button class="filter-btn" onclick="filterCases('paraguai', this)">Paraguai</button>
+      <button class="filter-btn" onclick="filterCases('bolivia', this)">Bolívia</button>
+    </div>
+    <div class="cases-grid" id="casesGrid">
+      <div class="case-card fade-in" data-type="comissionamento chile">
+        <div class="case-country">🇨🇱 Santiago, Chile</div>
+        <h4>IRAM Clinic</h4>
+        <p class="case-equip">Oncor · Trilogy · Two Unique · CL600CD</p>
+        <span class="case-tag">Comissionamento</span>
+      </div>
+      <div class="case-card fade-in" data-type="comissionamento paraguai">
+        <div class="case-country">🇵🇾 Asunción, Paraguai</div>
+        <h4>INCAN</h4>
+        <p class="case-equip">Clinac iX · Vital Beam</p>
+        <span class="case-tag">Comissionamento</span>
+      </div>
+      <div class="case-card fade-in" data-type="comissionamento paraguai">
+        <div class="case-country">🇵🇾 Asunción, Paraguai</div>
+        <h4>Codas Thompson Institute</h4>
+        <p class="case-equip">Vital Beam</p>
+        <span class="case-tag">Comissionamento</span>
+      </div>
+      <div class="case-card fade-in" data-type="comissionamento">
+        <div class="case-country">🇲🇽 México</div>
+        <h4>EYMSA / IMSS</h4>
+        <p class="case-equip">3× Vital Beam — 2018</p>
+        <span class="case-tag">Comissionamento</span>
+      </div>
+      <div class="case-card fade-in" data-type="comissionamento paraguai">
+        <div class="case-country">🇵🇾 Ciudad del Este, PY</div>
+        <h4>Elekta Synergy</h4>
+        <p class="case-equip">Para Varian Eclipse</p>
+        <span class="case-tag">Comissionamento</span>
+      </div>
+      <div class="case-card fade-in" data-type="comissionamento bolivia">
+        <div class="case-country">🇧🇴 El Alto, Bolívia</div>
+        <h4>El Alto Sur Hospital</h4>
+        <p class="case-equip">Clinac iX · altitude extrema</p>
+        <span class="case-tag">Comissionamento</span>
+      </div>
+      <div class="case-card fade-in" data-type="comissionamento">
+        <div class="case-country">🇪🇨 Quito, Equador</div>
+        <h4>Hospital Metropolitano</h4>
+        <p class="case-equip">TrueBeam</p>
+        <span class="case-tag">Comissionamento</span>
+      </div>
+      <div class="case-card fade-in" data-type="blindagem">
+        <div class="case-country">🇧🇷 Brasil</div>
+        <h4>200+ Projetos CNEN</h4>
+        <p class="case-equip">Blindagem · RPAS · Licenciamento</p>
+        <span class="case-tag">Blindagem</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contato">
+  <div class="section-inner">
+    <div class="section-tag">Contato</div>
+    <h2>Vamos Trabalhar Juntos</h2>
+    <p class="section-sub">Solicite um diagnóstico técnico especializado sem compromisso.</p>
+    <div class="contact-grid">
+      <form class="contact-form" onsubmit="return false">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome completo *</label>
+            <input type="text" placeholder="Dr. João Silva">
+          </div>
+          <div class="form-group">
+            <label>E-mail *</label>
+            <input type="email" placeholder="joao@hospital.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>WhatsApp / Telefone</label>
+            <input type="tel" placeholder="+55 11 9 9999-9999">
+          </div>
+          <div class="form-group">
+            <label>País / Cidade</label>
+            <input type="text" placeholder="São Paulo, Brasil">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tipo de Serviço</label>
+          <select>
+            <option>Comissionamento e Auditoria</option>
+            <option>Projeto de Blindagem</option>
+            <option>Consultoria Técnica</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Descrição do projeto / Mensagem</label>
+          <textarea placeholder="Descreva brevemente o que você precisa..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="align-self:flex-start">Enviar Solicitação →</button>
+      </form>
+      <div class="contact-info">
+        <h3>Fale com nosso time técnico</h3>
+        <div class="info-item">
+          <div class="info-icon">📧</div>
+          <div>
+            <h4>E-mail</h4>
+            <p>contato@dosimetrika.com</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">💬</div>
+          <div>
+            <h4>WhatsApp</h4>
+            <p>Resposta em até 24h úteis</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <h4>Localização</h4>
+            <p>Brasil — Atendimento em toda América Latina</p>
+          </div>
+        </div>
+        <div class="contact-cta">
+          <p>"Trabalhamos em parceria para atingir seus objetivos. Entre em contato e descubra como a Dosimétrika pode acelerar seu projeto com máxima precisão técnica."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">〜 DOSIM<span>É</span>TRIKA</div>
+    <ul class="footer-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#cases">Cases</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+  <div class="footer-copy">
+    Dosimétrika © 2025 — Excelência em Física Médica · Técnica · Responsabilidade · Parceria · Seu Objetivo
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Theme toggle
+  function toggleTheme() {
+    const html = document.documentElement;
+    const btn = document.querySelector('.theme-btn');
+    if (html.dataset.theme === 'dark') {
+      html.dataset.theme = 'light';
+      btn.textContent = '🌙 Dark';
+    } else {
+      html.dataset.theme = 'dark';
+      btn.textContent = '☀️ Light';
+    }
+  }
+
+  // Language cycle
+  const langs = ['PT', 'EN', 'ES'];
+  let langIdx = 0;
+  function cycleLang(btn) {
+    langIdx = (langIdx + 1) % langs.length;
+    btn.textContent = langs[langIdx];
+  }
+
+  // Particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random() * 100}%;
+      animation-duration:${Math.random() * 12 + 8}s;
+      animation-delay:${Math.random() * 8}s;
+    `;
+    container.appendChild(p);
+  }
+
+  // Counter animation
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const suffix = target >= 6 ? '' : '+';
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current) + (current >= target ? '+' : '');
+      if (current >= target) clearInterval(timer);
+    }, 25);
+  }
+
+  // Intersection Observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const counter = entry.target.querySelector('[data-target]') || (entry.target.dataset.target ? entry.target : null);
+        if (entry.target.dataset.target) animateCounter(entry.target);
+        entry.target.querySelectorAll('[data-target]').forEach(animateCounter);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Cases filter
+  function filterCases(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.case-card').forEach(card => {
+      card.style.display = (type === 'todos' || card.dataset.type.includes(type)) ? 'block' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
